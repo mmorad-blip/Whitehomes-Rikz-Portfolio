@@ -10,7 +10,7 @@ HEADLINE = (
     ("total.accrued", "Accrued income", "SAR"),
     ("total.wallet", "Wallet cash", "SAR"),
     ("total.xirr", "XIRR, accounting view", "ratio"),
-    ("total.xirr_recovery", "XIRR, recovery view", "ratio"),
+    ("total.xirr_recovery", "XIRR, full recovery (0% loss)", "ratio"),
     ("awaed.xirr", "Awaed XIRR", "ratio"),
     ("manafa.xirr", "Manafa XIRR", "ratio"),
     ("total.idle", "Idle cash (% of NAV)", "ratio"),

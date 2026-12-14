@@ -231,6 +231,11 @@ input[type=file]{max-width:100%;background:var(--surface-2)}
 .report-list tr.is-current td:first-child a{font-weight:700}
 .dl-btn{display:inline-flex;align-items:center;padding:8px 14px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14px;text-decoration:none}
 .dl-btn:hover{opacity:.9}
+.breach-banner{margin:4px 0 14px;padding:12px 14px;border:1px solid var(--bad);background:var(--bad-soft);border-radius:var(--r-sm);font-size:14px;line-height:1.5}
+.breach-banner strong{color:var(--bad)}
+.breach-banner ul{margin:6px 0 0;padding-left:18px}
+.breach-banner .neg{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{html,body{background:#fff}.no-print{display:none}.masthead{position:static}}
 {% block extra_css %}{% endblock %}
 </style>

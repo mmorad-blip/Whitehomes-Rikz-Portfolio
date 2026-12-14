@@ -11,14 +11,14 @@
       </div>
     </div>
     <div class="access-bd">
-      <h1>Sign in</h1>
-      <p>{{ "Shareholder report" if role == "shareholder" else "Administration" }}. Enter the access key you were given.</p>
+      <h1>{{ "Open the report" if role == "shareholder" else "Open administration" }}</h1>
+      <p>Enter the access key you were given. If you have lost it, ask the portfolio administrator for a new one.</p>
       <form method="post" action="login">
         {% if csrf %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endif %}
         <label for="key">Access key</label>
-        <input id="key" name="key" type="password" autocomplete="current-password" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required autofocus>
-        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-        <button type="submit">Open</button>
+        <input id="key" name="key" type="password" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" required autofocus{% if error %} aria-invalid="true" aria-describedby="key-error"{% endif %}>
+        {% if error %}<p class="error" id="key-error" role="alert">{{ error }}</p>{% endif %}
+        <button type="submit">{{ "Open the report" if role == "shareholder" else "Open" }}</button>
       </form>
     </div>
   </div>

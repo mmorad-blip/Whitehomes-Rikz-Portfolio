@@ -61,7 +61,7 @@ KPI_SPECS = (
     ("total.nav", "NAV", "SAR", "up", None),
     ("total.realised", "Realised profit", "SAR", "up", None),
     ("total.xirr", "XIRR – accounting view", "ratio", "up", None),
-    ("total.xirr_recovery", "XIRR – recovery view", "ratio", "up", None),
+    ("total.xirr_recovery", "XIRR – full recovery (0% loss)", "ratio", "up", None),
     ("total.idle", "Idle cash", "ratio", "down", "Max idle cash"),
     ("credit.troubled_total_nav", "Troubled exposure", "ratio", "down", "Max troubled exposure"),
 )
@@ -239,8 +239,15 @@ def build(snapshot, versions: list, pdf: bool = False, headline_override: str | 
         bar, status = limit_bar(check, val) if check else (None, None)
         old = D(start_head.get(key)) if start_head.get(key) is not None else None
         trend = [D(h.get(key)) for _, _, h in history]
+        delta = _delta(val, old, unit, better)
+        if key == "total.idle" and val is not None and val < 0:
+            # A wallet cannot hold less than nothing: the statement has not reconciled yet.
+            bar, delta, status = None, None, ("Unreconciled", "warn")
+            sub = f"Wallet cash is SAR {v('total.wallet') or 0:,.2f}; the statement has not reconciled"
+        elif old is not None and old < 0:
+            delta = None
         return {"key": key, "label": label, "value": val, "unit": unit, "badge": badge or status, "bar": bar,
-                "vs": vs_start, "delta": _delta(val, old, unit, better), "sub": sub,
+                "vs": vs_start, "delta": delta, "sub": sub,
                 "spark": charts.sparkline(trend, slot=SPARK_SLOT.get(key, 1), literal=pdf)}
 
     def flow_kpi(key, label, unit, badge=None, sub=None, slot=1):

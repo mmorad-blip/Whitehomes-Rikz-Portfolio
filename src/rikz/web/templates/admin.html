@@ -61,7 +61,7 @@
     <h3 style="margin:0 0 6px">{% if check.ready %}✓ Ready to upload{% else %}✗ Not ready – nothing was imported{% endif %}</h3>
     <ul class="check-files">{% for f in check.files %}
       <li><span class="mark {{ 'ok' if f.ok else 'bad' }}" aria-label="{{ 'recognised' if f.ok else 'problem' }}">{{ "✓" if f.ok else "✗" }}</span>
-        <strong>{{ f.name }}</strong> – {{ f.kind }}<div class="muted small">{{ f.detail }}</div></li>{% endfor %}
+        <strong><bdi>{{ f.name }}</bdi></strong> – {{ f.kind }}<div class="muted small">{{ f.detail }}</div></li>{% endfor %}
     </ul>
     {% for r in check.reasons %}<p class="error small">✗ {{ r }}</p>{% endfor %}
     {% if check.ready %}
