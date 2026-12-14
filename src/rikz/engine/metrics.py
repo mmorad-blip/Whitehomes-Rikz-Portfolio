@@ -265,7 +265,7 @@ def compute(
               "ratio", lrefs[c] + (f"{c}.nav",), "Contributions and bank fees on their dates, NAV on the as-of date")
         r.add(f"{c}.nav_recovery", "NAV – recovery view (0% loss on defaults)", n.nav_recovery, "SAR",
               (f"{c}.nav", f"{c}.provision"))
-        r.add(f"{c}.xirr_recovery", "XIRR – recovery view", _xirr(flows + [(as_of, n.nav_recovery)], s), "ratio",
+        r.add(f"{c}.xirr_recovery", "XIRR – full recovery (0% loss)", _xirr(flows + [(as_of, n.nav_recovery)], s), "ratio",
               lrefs[c] + (f"{c}.nav_recovery",), "Upside only: assumes every defaulted riyal comes back")
         r.add(f"{c}.nav_expected", "NAV – expected recovery", n.nav + expected_back[c], "SAR",
               (f"{c}.nav", f"{c}.provision"), "Provision released by the expected recovery entered per position")

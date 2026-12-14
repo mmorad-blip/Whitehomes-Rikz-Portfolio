@@ -14,7 +14,8 @@ from ..store.db import LoginAttempt, now
 
 log = logging.getLogger("rikz.web")
 
-CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; "
+CSP = ("default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src https://fonts.gstatic.com; img-src 'self' data:; form-action 'self'; "
        "frame-ancestors 'none'; base-uri 'none'")
 TOKEN_PATH = re.compile(r"^/(v|a)/[^/]+")
 
